@@ -1,0 +1,85 @@
+# Myrdal (population.heterodata.org) — FastAPI/gunicorn on :8100. NOT YET ROUTED.
+#
+# ROUTING (architecture verified on the origin box 2026-07-28, the estate ingress map):
+# the Cloudflare tunnel `andenick-sites` routes each hostname DIRECTLY to its
+# container over `homelab_default` — the intended rule for this site is
+#   population.heterodata.org -> http://myrdal-web:8100
+# with the codename hostname `myrdal.heterodata.org` 301-redirecting to it at the
+# edge (ESTATE_PAIRING_HYPERPLAN_2026-08-18). Both are edge concerns: the app is
+# Host-agnostic (no TrustedHostMiddleware), so nothing here changes per hostname.
+# There is NO central `caddy` router, NO `carson-net`, and NO Caddyfile step.
+# `nginx_proxy_manager` routes nothing (0 proxy hosts). Never write
+# `http://caddy:80` here. Adding the ingress rule is a Cloudflare dashboard
+# action the user performs; the tunnel is dashboard-managed and cannot be edited
+# from the box.
+#
+# PORT 8100 was chosen because nothing else in `deploy/*/docker-compose.yml` uses
+# it (8000 erwin/pubfin/nycvisualizer-api/methodex-mcp · 8080 volcker/lewis/
+# leontief/methodex/starcruiser/stvg/freenic · 8090 leonid/ussr · 8501 hmda ·
+# 80 heterodata/shaikh/westchester · 8092 telemetry-dash · 19999 netdata). No
+# host ports are published, so the port only has to be unambiguous in the ingress
+# map — and it is.
+#
+# DATA PATH: set MYRDAL_DATA_DIR in a local `.env` so ONE compose file works in
+# both places (the deploy host sets it to <deploy-dir>/data/Myrdal_Web_v1.0.0; a
+# workstation sets its own). See `.env.example`. Do not fork this file per-host —
+# that is the three-copy hazard. There is deliberately NO hardcoded default: a
+# workspace absolute path in a shipped file is a P10/P11 FAIL-severity leak, and
+# `:?` makes an unset value fail the `up` LOUDLY instead of silently mounting
+# nothing (which is how erwin defect ERW-2 served an empty catalog on HTTP 200).
+#
+# TELEMETRY: Telemetry Standard §4 (Layer-3). See app/telemetry.py.
+# Resource limits per the estate resource policy.
+services:
+  myrdal-web:
+    mem_limit: 1g
+    mem_reservation: 256m
+    cpus: "1.0"
+    pids_limit: 256
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: myrdal-web:local
+    container_name: myrdal-web
+    restart: unless-stopped
+    environment:
+      # Read by app/package.py and by NOTHING ELSE under app/ — that single
+      # source is what tests/test_data_root_single_source.py enforces.
+      - MYRDAL_WEB_PKG=/data/Myrdal_Web_v1.0.0
+      # Telemetry Standard §4 — shared first-party usage DB (Layer-3).
+      # Same two vars as erwin/leonid/starcruiser/volcker/ussr — do not rename.
+      - CARSON_TELEMETRY_DB=/var/lib/carson/telemetry.db
+      - CARSON_TELEMETRY_SALT_DIR=/var/lib/carson
+    volumes:
+      # The generated Anu web package, READ-ONLY: the container never derives
+      # anything (the estate resource policy forbids ETL/parquet generation on the box).
+      # ${MYRDAL_DATA_DIR:?...} — required; see the header note. No default.
+      - ${MYRDAL_DATA_DIR:?set MYRDAL_DATA_DIR in a local .env (see .env.example)}:/data/Myrdal_Web_v1.0.0:ro
+      # Per-site telemetry volume. WRITABLE (the app writes telemetry.db + the
+      # daily salt here). Compose names it <project>_myrdal_telemetry; on the box
+      # the project is `myrdal` (the deploy directory), so the external name the
+      # telemetry-dash stack mounts read-only is `myrdal_myrdal_telemetry`.
+      - myrdal_telemetry:/var/lib/carson
+    expose:
+      - "8100"
+    networks:
+      - homelab_default
+    healthcheck:
+      # /healthz reports the MOUNT STATE and the series count, and 503s when the
+      # package is missing — a 200 that only proves the process is up is what let
+      # erwin look healthy while serving nothing.
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8100/healthz')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+networks:
+  homelab_default:
+    external: true
+
+volumes:
+  # Owned by THIS stack (not external). Must exist before the telemetry-dash
+  # stack starts, because that stack declares `myrdal_myrdal_telemetry` as
+  # external — deploy myrdal first, then telemetry-dash. Same ordering constraint
+  # as erwin/volcker/ussr/freenic/lewis/leonid.
+  myrdal_telemetry:
