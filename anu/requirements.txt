@@ -1,0 +1,7 @@
+# Myrdal anu/ replication package dependencies (Python 3.10+)
+pandas>=2.0
+numpy>=1.24
+requests>=2.31
+openpyxl>=3.1
+pyarrow>=14.0        # WID parquet input (L05)
+# matplotlib is only needed for scripts/make_charts.py (site charts), not the data pipeline
