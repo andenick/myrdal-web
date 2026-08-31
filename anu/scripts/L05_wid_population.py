@@ -7,7 +7,7 @@
 #!/usr/bin/env python3
 """
 L05_wid_population.py — Extract World Inequality Database (WID) population series
-from Robin's parquet into Myrdal long-format.
+from the WID bulk parquet into long-format.
 
 SOURCE: the public source file (see scripts/README.md env table)
         (142.9M rows; columns: country, variable, percentile, year, value, age, pop)

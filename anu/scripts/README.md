@@ -34,7 +34,7 @@ coverage/geography fields from the emitted files.
 ## Stage 4 — validators
 
 `V01_schema_validate.py` (schema) · `V02_cross_source_reconcile.py`
-(Maddison↔WDI, IDB↔WDI, SOI↔ACS, Robin-baseline↔fresh-ACS agreement checks).
+(Maddison↔WDI, IDB↔WDI, SOI↔ACS, ACS-baseline↔fresh-ACS agreement checks).
 
 ## API keys
 

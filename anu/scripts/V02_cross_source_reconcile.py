@@ -10,7 +10,7 @@ V02_cross_source_reconcile.py — Cross-source reconciliation validator.
 Formalizes the data-authenticity checks Myrdal's sources must pass:
   1. Maddison (pre-1960) vs WDI (1960+) population — splice agreement
   2. Census IDB vs WDI population (2000-2024 overlap) — UN-WPP-substitute check
-  3. Robin CENSUS baseline vs fresh ACS API pull (2017-2022 overlap) — Tier 0↔2
+  3. ACS baseline baseline vs fresh ACS API pull (2017-2022 overlap) — Tier 0↔2
   4. IRS SOI vs ACS mobility geography — migration-source agreement (state ranks)
 Emits Outputs/Data/cross_source_reconciliation_report.csv + PASS/WARN/FAIL verdict.
 """
@@ -67,9 +67,9 @@ def check_idb_wdi() -> dict:
 
 
 def check_robin_acs() -> dict:
-    robin = pd.read_csv(ROOT / "data/raw/Robin_Census/robin_census_acs_long.csv", low_memory=False)
+    robin = pd.read_csv(ROOT / "data/raw/Census_Baseline/census_acs_baseline_long.csv", low_memory=False)
     fresh = pd.read_csv(ROOT / "data/raw/Census_ACS/acs5_county_long.csv", dtype={"county_fips": str})
-    # construct 5-digit FIPS from Robin state+county columns
+    # construct 5-digit FIPS from the baseline state+county columns
     r = robin[robin["indicator"] == "total_population"].copy()
     r = r[r["county"].notna()]
     r["cfips"] = r["state"].astype(int).astype(str).str.zfill(2) + r["county"].astype(int).astype(str).str.zfill(3)
@@ -81,7 +81,7 @@ def check_robin_acs() -> dict:
     mm["ratio"] = mm["rval"] / mm["fval"]
     med = float(mm["ratio"].median()); within = float(mm["ratio"].between(0.98, 1.02).mean() * 100)
     verdict = "PASS" if med > 0.97 and med < 1.03 else "WARN"
-    return {"check": "Robin baseline vs fresh ACS API (total pop)", "verdict": verdict,
+    return {"check": "ACS baseline vs fresh ACS API (total pop)", "verdict": verdict,
             "metric": f"median ratio {med:.3f}, {within:.1f}% within 2%", "n": len(mm)}
 
 

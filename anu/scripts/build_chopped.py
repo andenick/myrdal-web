@@ -5,7 +5,7 @@ build_chopped.py — Emit ALL 62 registered Myrdal series as per-series CSVs
 data_dictionary.csv.
 
 Public-package edition: the internal snapshot of this script emitted only the
-WDI backbone + long-run + Robin-baseline slices (33 series); this version adds
+WDI backbone + long-run + ACS-baseline slices (33 series); this version adds
 the Clio-Infra, WID, IRS SOI, ACS 5-Year (L10), Census IDB, PEP, processor
 outputs (P02/P06/P09) and appendix (XS) emissions so every registered series
 is reproducible from data/raw/ + data/processed/.
@@ -128,7 +128,7 @@ ROBIN_MAP = {"D028": "total_population", "D029": "median_age_years",
 
 
 def emit_acs_baseline() -> int:
-    df = pd.read_csv(RAW / "Robin_Census/robin_census_acs_long.csv", low_memory=False)
+    df = pd.read_csv(RAW / "Census_Baseline/census_acs_baseline_long.csv", low_memory=False)
     for sid, ind in ROBIN_MAP.items():
         sub = df[df["indicator"] == ind]
         emit(sid, sub[["name", "geography_type", "state", "county", "year", "value"]].rename(

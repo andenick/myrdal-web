@@ -9,11 +9,11 @@
 L10_acs5_county.py — Pull the full Census ACS 5-Year county panel via API.
 
 This is the headline Tier 2 expansion: ~3,220 counties × core demographic tables
-× vintages (the 346K-row Robin baseline → millions expansion).
+× vintages (the 346K-row ACS baseline → millions expansion).
 
 SOURCE: api.census.gov/data/{year}/acs/acs5  (registered key in lib/.census_key)
 GEOGRAPHY: all US counties (county:*) + states (state:*)
-VINTAGES: 2017-2022 (extends the Robin 2015-2022 baseline; API fast & reliable)
+VINTAGES: 2017-2022 (extends the 2015-2022 ACS baseline; API fast & reliable)
 VARIABLES: ~25 core demographic cells (pop/age/sex/race/Hispanic/nativity/mobility/income/labor/housing)
 RULES: No synthetic data. Sentinel negatives (-666666666 etc.) → NaN. Vintage stamped.
 """

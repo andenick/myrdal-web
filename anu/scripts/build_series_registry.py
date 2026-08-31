@@ -89,7 +89,7 @@ def wid() -> pd.DataFrame:
 
 
 def robin() -> pd.DataFrame:
-    return _load("Robin_Census/robin_census_acs_long.csv")
+    return _load("Census_Baseline/census_acs_baseline_long.csv")
 
 
 def coverage(df: pd.DataFrame, ccol: str = "country_code",
@@ -351,7 +351,7 @@ def main(argv=None) -> int:
     }
     for sid, code, disp, unit, note in wdi_spec:
         cov = coverage(WDI, filt=f"indicator_code == '{code}'")
-        kw = dict(display_name=disp, source="World Bank WDI (via Robin)",
+        kw = dict(display_name=disp, source="World Bank WDI",
                   units=unit, content_type="time_series", construction="direct",
                   frequency="annual", wdi_code=code,
                   coverage_years=[cov["start_year"], cov["end_year"]],
@@ -363,12 +363,12 @@ def main(argv=None) -> int:
     # ---------- D021-D024: Long-run historical population ----------
     c = coverage(CLIO, ycol="year", ccol="country_name", filt="series == 'total_population'")
     add("D021", display_name="Historical population, total by country (ClioInfra 1500-2000)",
-        source="Clio-Infra (via Robin)", units="persons",
+        source="Clio-Infra", units="persons",
         content_type="time_series", construction="direct", frequency="annual",
         coverage_years=[c["start_year"], c["end_year"]], n_countries=c["n_countries"])
     c = coverage(CLIO, ycol="year", ccol="country_name", filt="series == 'urban_population'")
     add("D022", display_name="Historical urban population by country (ClioInfra)",
-        source="Clio-Infra (via Robin)", units="persons",
+        source="Clio-Infra", units="persons",
         content_type="time_series", construction="direct", frequency="annual",
         coverage_years=[c["start_year"], c["end_year"]], n_countries=c["n_countries"])
     c = coverage(MADD, ccol="country_code")
@@ -376,7 +376,7 @@ def main(argv=None) -> int:
     # Maddison, so its coverage is NOT Maddison's — the derivation pass reads the
     # spliced file and reports what it actually contains.
     add("D023", display_name="Long-run population by country (Maddison spliced with WDI)",
-        source="Maddison Project DB 2023 (via Robin)", units="persons",
+        source="Maddison Project DB 2023", units="persons",
         content_type="time_series", construction="composite", frequency="annual",
         coverage_years=[c["start_year"], c["end_year"]], n_countries=c["n_countries"],
         components=["Maddison Project DB 2023 (year 1 to 1959)",
@@ -385,7 +385,7 @@ def main(argv=None) -> int:
               "file is the P09 spliced spine and carries a per-row `source` column "
               "naming which publisher each observation came from.")
     add("D024", display_name="Maddison Project GDP per capita by country (1-2022)",
-        source="Maddison Project DB 2023 (via Robin)", units="2011_international_dollars_geary_khamis",
+        source="Maddison Project DB 2023", units="2011_international_dollars_geary_khamis",
         content_type="time_series", construction="direct", frequency="annual",
         coverage_years=[c["start_year"], c["end_year"]], n_countries=c["n_countries"])
 
@@ -396,7 +396,7 @@ def main(argv=None) -> int:
         ("D027", "male_population", "WID male population by country"),
     ]:
         c = coverage(WID, ccol="country_code", filt=f"series == '{var}'")
-        add(sid, display_name=disp, source="World Inequality Database WID (via Robin)",
+        add(sid, display_name=disp, source="World Inequality Database WID",
             units="persons", content_type="time_series", construction="direct",
             frequency="annual", coverage_years=[c["start_year"], c["end_year"]],
             n_countries=c["n_countries"])
@@ -453,7 +453,7 @@ def main(argv=None) -> int:
             units=unit, content_type="time_series", construction="direct",
             frequency="annual", coverage_years=[2017, 2022],
             notes="full county pull with an explicit `vintage` column and no "
-                  "duplicate (entity, year) keys; supersedes the D028-D037 Robin "
+                  "duplicate (entity, year) keys; supersedes the D028-D037 ACS "
                   "baseline (L01), which has both")
     add("D049", display_name="US foreign-born share by state (derived)",
         source="derived from D046 / pop_nativity_total", units="ratio",
@@ -496,7 +496,7 @@ def main(argv=None) -> int:
         value_column="total_dependency_ratio",
         frequency="annual", coverage_years=[2023, 2023], notes=_pep_note)
 
-    # ---------- D028-D037: US sub-national baseline (Robin CENSUS) ----------
+    # ---------- D028-D037: US sub-national baseline (ACS baseline) ----------
     # NOT a 330-county baseline. The "330" that stood here until 2026-07-31 was
     # the nunique of a within-state numeric `county` code, not a county count:
     # the file names 3,231 distinct counties and 52 states. What is genuinely
@@ -515,12 +515,12 @@ def main(argv=None) -> int:
     ]
     for sid, ind, disp in robin_spec:
         c = coverage(ROBIN, ccol="county", ycol="year", filt=f"indicator == '{ind}'")
-        add(sid, display_name=disp, source="US Census ACS (via Robin baseline)",
+        add(sid, display_name=disp, source="US Census ACS baseline",
             units="persons" if "population" in ind or "labor" in ind or "unemployed" in ind
                   or "housing" in ind else ("years" if "age" in ind else "usd"),
             content_type="time_series", construction="direct", frequency="annual",
             coverage_years=[c["start_year"], c["end_year"]],
-            notes="Robin ACS baseline. Superseded for analysis by the D041-D048 "
+            notes="ACS baseline. Superseded for analysis by the D041-D048 "
                   "full ACS panel, which carries an explicit `vintage` column and "
                   "has no duplicate keys. Kept for cross-validation.")
 
@@ -562,7 +562,7 @@ def main(argv=None) -> int:
             "generated_at": date.today().isoformat(),
             "tier_0_complete": True,
             "tier_1_in_progress": True,
-            "sources_loaded": ["Robin_Census", "WDI", "ClioInfra", "Maddison", "WID"],
+            "sources_loaded": ["Census_Baseline", "WDI", "ClioInfra", "Maddison", "WID"],
             "coverage_fields_derivation": (
                 "n_rows, coverage_years, year_format, n_periods, geography_level, "
                 "n_entities, n_countries, n_counties, n_states, duplicate_keys and "
@@ -589,7 +589,7 @@ def main(argv=None) -> int:
     if missing:
         print(f"[registry] WARNING: no chopped file for {missing} — their coverage "
               f"fields remain hand-authored")
-    print(f"[registry] Loaders complete: L01 (Robin), L02 (WDI), L03 (ClioInfra), L04 (Maddison), L05 (WID)")
+    print(f"[registry] Loaders complete: L01 (ACS baseline), L02 (WDI), L03 (ClioInfra), L04 (Maddison), L05 (WID)")
     return 0
 
 

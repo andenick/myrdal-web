@@ -1653,7 +1653,7 @@
     2017,
     2022
    ],
-   "notes": "full county pull with an explicit `vintage` column and no duplicate (entity, year) keys; supersedes the D028-D037 Robin baseline (L01), which has both",
+   "notes": "full county pull with an explicit `vintage` column and no duplicate (entity, year) keys; supersedes the D028-D037 ACS baseline (L01), which has both",
    "series_id": "D041",
    "publish": true,
    "triage": {
@@ -1696,7 +1696,7 @@
     2017,
     2022
    ],
-   "notes": "full county pull with an explicit `vintage` column and no duplicate (entity, year) keys; supersedes the D028-D037 Robin baseline (L01), which has both",
+   "notes": "full county pull with an explicit `vintage` column and no duplicate (entity, year) keys; supersedes the D028-D037 ACS baseline (L01), which has both",
    "series_id": "D042",
    "publish": true,
    "triage": {
@@ -1739,7 +1739,7 @@
     2017,
     2022
    ],
-   "notes": "full county pull with an explicit `vintage` column and no duplicate (entity, year) keys; supersedes the D028-D037 Robin baseline (L01), which has both",
+   "notes": "full county pull with an explicit `vintage` column and no duplicate (entity, year) keys; supersedes the D028-D037 ACS baseline (L01), which has both",
    "series_id": "D043",
    "publish": true,
    "triage": {
@@ -1782,7 +1782,7 @@
     2017,
     2022
    ],
-   "notes": "full county pull with an explicit `vintage` column and no duplicate (entity, year) keys; supersedes the D028-D037 Robin baseline (L01), which has both",
+   "notes": "full county pull with an explicit `vintage` column and no duplicate (entity, year) keys; supersedes the D028-D037 ACS baseline (L01), which has both",
    "series_id": "D044",
    "publish": true,
    "triage": {
@@ -1825,7 +1825,7 @@
     2017,
     2022
    ],
-   "notes": "full county pull with an explicit `vintage` column and no duplicate (entity, year) keys; supersedes the D028-D037 Robin baseline (L01), which has both",
+   "notes": "full county pull with an explicit `vintage` column and no duplicate (entity, year) keys; supersedes the D028-D037 ACS baseline (L01), which has both",
    "series_id": "D045",
    "publish": true,
    "triage": {
@@ -1868,7 +1868,7 @@
     2017,
     2022
    ],
-   "notes": "full county pull with an explicit `vintage` column and no duplicate (entity, year) keys; supersedes the D028-D037 Robin baseline (L01), which has both",
+   "notes": "full county pull with an explicit `vintage` column and no duplicate (entity, year) keys; supersedes the D028-D037 ACS baseline (L01), which has both",
    "series_id": "D046",
    "publish": true,
    "triage": {
@@ -1911,7 +1911,7 @@
     2017,
     2022
    ],
-   "notes": "full county pull with an explicit `vintage` column and no duplicate (entity, year) keys; supersedes the D028-D037 Robin baseline (L01), which has both",
+   "notes": "full county pull with an explicit `vintage` column and no duplicate (entity, year) keys; supersedes the D028-D037 ACS baseline (L01), which has both",
    "series_id": "D047",
    "publish": true,
    "triage": {
@@ -1954,7 +1954,7 @@
     2017,
     2022
    ],
-   "notes": "full county pull with an explicit `vintage` column and no duplicate (entity, year) keys; supersedes the D028-D037 Robin baseline (L01), which has both",
+   "notes": "full county pull with an explicit `vintage` column and no duplicate (entity, year) keys; supersedes the D028-D037 ACS baseline (L01), which has both",
    "series_id": "D048",
    "publish": true,
    "triage": {
@@ -2181,7 +2181,7 @@
   },
   "D028": {
    "display_name": "US county/state total population (ACS)",
-   "source": "US Census ACS (via Robin baseline)",
+   "source": "US Census ACS baseline",
    "units": "persons",
    "content_type": "time_series",
    "construction": "direct",
@@ -2190,7 +2190,7 @@
     2015,
     2022
    ],
-   "notes": "Robin ACS baseline. Superseded for analysis by the D041-D048 full ACS panel, which carries an explicit `vintage` column and has no duplicate keys. Kept for cross-validation.",
+   "notes": "ACS baseline. Superseded for analysis by the D041-D048 full ACS panel, which carries an explicit `vintage` column and has no duplicate keys. Kept for cross-validation.",
    "series_id": "D028",
    "publish": true,
    "triage": {
@@ -2227,7 +2227,7 @@
   },
   "D029": {
    "display_name": "US county/state median age (ACS)",
-   "source": "US Census ACS (via Robin baseline)",
+   "source": "US Census ACS baseline",
    "units": "years",
    "content_type": "time_series",
    "construction": "direct",
@@ -2236,7 +2236,7 @@
     2015,
     2022
    ],
-   "notes": "Robin ACS baseline. Superseded for analysis by the D041-D048 full ACS panel, which carries an explicit `vintage` column and has no duplicate keys. Kept for cross-validation.",
+   "notes": "ACS baseline. Superseded for analysis by the D041-D048 full ACS panel, which carries an explicit `vintage` column and has no duplicate keys. Kept for cross-validation.",
    "series_id": "D029",
    "publish": true,
    "triage": {
@@ -2273,7 +2273,7 @@
   },
   "D030": {
    "display_name": "US county/state White population (ACS)",
-   "source": "US Census ACS (via Robin baseline)",
+   "source": "US Census ACS baseline",
    "units": "persons",
    "content_type": "time_series",
    "construction": "direct",
@@ -2282,7 +2282,7 @@
     2015,
     2022
    ],
-   "notes": "Robin ACS baseline. Superseded for analysis by the D041-D048 full ACS panel, which carries an explicit `vintage` column and has no duplicate keys. Kept for cross-validation.",
+   "notes": "ACS baseline. Superseded for analysis by the D041-D048 full ACS panel, which carries an explicit `vintage` column and has no duplicate keys. Kept for cross-validation.",
    "series_id": "D030",
    "publish": true,
    "triage": {
@@ -2319,7 +2319,7 @@
   },
   "D031": {
    "display_name": "US county/state Black population (ACS)",
-   "source": "US Census ACS (via Robin baseline)",
+   "source": "US Census ACS baseline",
    "units": "persons",
    "content_type": "time_series",
    "construction": "direct",
@@ -2328,7 +2328,7 @@
     2015,
     2022
    ],
-   "notes": "Robin ACS baseline. Superseded for analysis by the D041-D048 full ACS panel, which carries an explicit `vintage` column and has no duplicate keys. Kept for cross-validation.",
+   "notes": "ACS baseline. Superseded for analysis by the D041-D048 full ACS panel, which carries an explicit `vintage` column and has no duplicate keys. Kept for cross-validation.",
    "series_id": "D031",
    "publish": true,
    "triage": {
@@ -2365,7 +2365,7 @@
   },
   "D032": {
    "display_name": "US county/state Asian population (ACS)",
-   "source": "US Census ACS (via Robin baseline)",
+   "source": "US Census ACS baseline",
    "units": "persons",
    "content_type": "time_series",
    "construction": "direct",
@@ -2374,7 +2374,7 @@
     2015,
     2022
    ],
-   "notes": "Robin ACS baseline. Superseded for analysis by the D041-D048 full ACS panel, which carries an explicit `vintage` column and has no duplicate keys. Kept for cross-validation.",
+   "notes": "ACS baseline. Superseded for analysis by the D041-D048 full ACS panel, which carries an explicit `vintage` column and has no duplicate keys. Kept for cross-validation.",
    "series_id": "D032",
    "publish": true,
    "triage": {
@@ -2411,7 +2411,7 @@
   },
   "D033": {
    "display_name": "US county/state Hispanic/Latino population (ACS)",
-   "source": "US Census ACS (via Robin baseline)",
+   "source": "US Census ACS baseline",
    "units": "persons",
    "content_type": "time_series",
    "construction": "direct",
@@ -2420,7 +2420,7 @@
     2015,
     2022
    ],
-   "notes": "Robin ACS baseline. Superseded for analysis by the D041-D048 full ACS panel, which carries an explicit `vintage` column and has no duplicate keys. Kept for cross-validation.",
+   "notes": "ACS baseline. Superseded for analysis by the D041-D048 full ACS panel, which carries an explicit `vintage` column and has no duplicate keys. Kept for cross-validation.",
    "series_id": "D033",
    "publish": true,
    "triage": {
@@ -2457,7 +2457,7 @@
   },
   "D034": {
    "display_name": "US county/state median household income (ACS)",
-   "source": "US Census ACS (via Robin baseline)",
+   "source": "US Census ACS baseline",
    "units": "usd",
    "content_type": "time_series",
    "construction": "direct",
@@ -2466,7 +2466,7 @@
     2015,
     2022
    ],
-   "notes": "Robin ACS baseline. Superseded for analysis by the D041-D048 full ACS panel, which carries an explicit `vintage` column and has no duplicate keys. Kept for cross-validation.",
+   "notes": "ACS baseline. Superseded for analysis by the D041-D048 full ACS panel, which carries an explicit `vintage` column and has no duplicate keys. Kept for cross-validation.",
    "series_id": "D034",
    "publish": true,
    "triage": {
@@ -2503,7 +2503,7 @@
   },
   "D035": {
    "display_name": "US county/state labor force (ACS)",
-   "source": "US Census ACS (via Robin baseline)",
+   "source": "US Census ACS baseline",
    "units": "persons",
    "content_type": "time_series",
    "construction": "direct",
@@ -2512,7 +2512,7 @@
     2015,
     2022
    ],
-   "notes": "Robin ACS baseline. Superseded for analysis by the D041-D048 full ACS panel, which carries an explicit `vintage` column and has no duplicate keys. Kept for cross-validation.",
+   "notes": "ACS baseline. Superseded for analysis by the D041-D048 full ACS panel, which carries an explicit `vintage` column and has no duplicate keys. Kept for cross-validation.",
    "series_id": "D035",
    "publish": true,
    "triage": {
@@ -2549,7 +2549,7 @@
   },
   "D036": {
    "display_name": "US county/state unemployed (ACS)",
-   "source": "US Census ACS (via Robin baseline)",
+   "source": "US Census ACS baseline",
    "units": "persons",
    "content_type": "time_series",
    "construction": "direct",
@@ -2558,7 +2558,7 @@
     2015,
     2022
    ],
-   "notes": "Robin ACS baseline. Superseded for analysis by the D041-D048 full ACS panel, which carries an explicit `vintage` column and has no duplicate keys. Kept for cross-validation.",
+   "notes": "ACS baseline. Superseded for analysis by the D041-D048 full ACS panel, which carries an explicit `vintage` column and has no duplicate keys. Kept for cross-validation.",
    "series_id": "D036",
    "publish": true,
    "triage": {
@@ -2595,7 +2595,7 @@
   },
   "D037": {
    "display_name": "US county/state housing units (ACS)",
-   "source": "US Census ACS (via Robin baseline)",
+   "source": "US Census ACS baseline",
    "units": "persons",
    "content_type": "time_series",
    "construction": "direct",
@@ -2604,7 +2604,7 @@
     2015,
     2022
    ],
-   "notes": "Robin ACS baseline. Superseded for analysis by the D041-D048 full ACS panel, which carries an explicit `vintage` column and has no duplicate keys. Kept for cross-validation.",
+   "notes": "ACS baseline. Superseded for analysis by the D041-D048 full ACS panel, which carries an explicit `vintage` column and has no duplicate keys. Kept for cross-validation.",
    "series_id": "D037",
    "publish": true,
    "triage": {

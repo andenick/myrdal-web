@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------------
 #!/usr/bin/env python3
 """
-L01_robin_census_baseline.py — Consolidate the Robin CENSUS baseline
+L01_census_acs_baseline.py — Consolidate the ACS baseline
 (~346K rows across 4 ACS extracts) into a clean Myrdal long-format table.
 
 SOURCE: the public source file (see scripts/README.md env table) census_acs_detailed_*.csv
@@ -18,7 +18,7 @@ NOTE:   CORRECTED 2026-07-31 — this used to say "330 of 3,220 counties". 330 w
         The real defect is duplication: the output carries 2,685 duplicate
         (entity, year) keys, ~all with CONFLICTING values, and no `vintage`
         column. Use D041-D048 (0 duplicate keys) for analysis; keep this as a
-        cross-validation reference only. See PROFILE_robin_census.md.
+        cross-validation reference only. See the loader docstring.
 RULES:  Faithful replication. Variable codes (B-table_E) preserved as-is.
 """
 from __future__ import annotations
@@ -36,9 +36,9 @@ warnings.filterwarnings("ignore")
 # Provide the staged long-format baseline CSV via env var or the default path.
 SRC = Path(os.environ.get("MYRDAL_ACS_BASELINE_CSV",
                         str(ROOT / "data/raw/_downloads/census_acs_detailed_baseline.csv")))
-OUT_DIR = ROOT / "data/raw/Robin_Census"
+OUT_DIR = ROOT / "data/raw/Census_Baseline"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
-OUT = OUT_DIR / "robin_census_acs_long.csv"
+OUT = OUT_DIR / "census_acs_baseline_long.csv"
 
 # ACS B-table variable -> human-readable label (the demographic core)
 VAR_LABELS = {

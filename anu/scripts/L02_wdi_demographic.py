@@ -7,7 +7,7 @@
 #!/usr/bin/env python3
 """
 L02_wdi_demographic.py — Extract World Bank WDI demographic/migration indicators
-from Robin's local WDI store into Myrdal long-format.
+from the public WDI bulk CSV into long-format.
 
 SOURCE: the public source file (see scripts/README.md env table) WDICSV.csv
         (wide format: Country Name, Country Code, Indicator Name, Indicator Code, 1960..2024)

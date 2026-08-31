@@ -7,7 +7,7 @@
 #!/usr/bin/env python3
 """
 L04_maddison.py — Extract Maddison Project Database 2023 (population + GDPpc)
-from Robin into Myrdal long-format.
+into the package long-format.
 
 SOURCE: the public source file (see scripts/README.md env table) maddison_project_2023.xlsx
 SHEET:  "Full data" (countrycode, country, region, year, gdppc, pop) — already long.

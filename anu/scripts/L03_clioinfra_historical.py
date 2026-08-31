@@ -7,7 +7,7 @@
 #!/usr/bin/env python3
 """
 L03_clioinfra_historical.py — Extract ClioInfra long-run historical population
-(total + urban) from Robin into Myrdal long-format.
+(total + urban) into the package long-format.
 
 SOURCE:
   the public source file (see scripts/README.md env table) TotalPopulation_broad.xlsx

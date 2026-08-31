@@ -2,7 +2,7 @@
 
 **Series family:** US county/state ACS baseline panel (Myrdal D028-D037)
 **Loader:** `scripts/L01_census_acs_baseline.py`
-**Output:** `data/raw/Robin_Census/robin_census_acs_long.csv`
+**Output:** `data/raw/Census_Baseline/census_acs_baseline_long.csv`
 
 ## Source
 

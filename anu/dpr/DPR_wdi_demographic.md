@@ -2,7 +2,7 @@
 
 **Source**: World Bank World Development Indicators (WDI), 2025-10-10 vintage
 **Source URL**: https://datatopics.worldbank.org/world-development-indicators/
-**Robin location**: `the staged public source file (see scripts/README.md) WDICSV.csv`
+**Staged copy**: `the staged public source file (see scripts/README.md) WDICSV.csv`
 **Loader**: `L02_wdi_demographic.py`
 **Myrdal output**: `data/raw/WDI/wdi_demographic_long.csv` (1,560,580 obs)
 
@@ -43,7 +43,7 @@ persons, percent, ratio, births_per_woman, years, per_1000
 - World total 2024 (real-country sum) = 8.12B vs WLD official aggregate 8.14B (0.2% gap).
 
 ## Vintage
-2025-10-10 WDI release (Robin acquisition stamp).
+2025-10-10 WDI release (staged acquisition stamp).
 
 ---
 
