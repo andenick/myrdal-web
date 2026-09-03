@@ -1,6 +1,6 @@
-# Myrdal-web — source for myrdal.heterodata.org
+# Myrdal-web — source for population.heterodata.org
 
-Source for **[myrdal.heterodata.org](https://myrdal.heterodata.org)** — the population site: long-run world population, the demographic transition, US county age structure, and internal migration. FastAPI app + Dockerfile + compose; the generated data
+Source for **[population.heterodata.org](https://population.heterodata.org)** — the population site: long-run world population, the demographic transition, US county age structure, and internal migration. FastAPI app + Dockerfile + compose; the generated data
 package mounts read-only (never ETL on the host). Health endpoint is **count-bearing** — a bare
 200 proves nothing; `/healthz` reports mount state + series counts and 503s when the package is
 missing.
