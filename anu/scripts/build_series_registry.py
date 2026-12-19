@@ -88,7 +88,7 @@ def wid() -> pd.DataFrame:
     return _load("WID/wid_population_long.csv")
 
 
-def robin() -> pd.DataFrame:
+def acs_base() -> pd.DataFrame:
     return _load("Census_Baseline/census_acs_baseline_long.csv")
 
 
@@ -304,7 +304,7 @@ def main(argv=None) -> int:
                          "disk without writing; exit 1 if anything disagrees")
     args = ap.parse_args(argv)
 
-    WDI, CLIO, MADD, WID, ROBIN = wdi(), clio(), madd(), wid(), robin()
+    WDI, CLIO, MADD, WID, ACS_BASE = wdi(), clio(), madd(), wid(), acs_base()
     series = {}
 
     def add(sid, **kw):
@@ -501,7 +501,7 @@ def main(argv=None) -> int:
     # the nunique of a within-state numeric `county` code, not a county count:
     # the file names 3,231 distinct counties and 52 states. What is genuinely
     # wrong with this family is duplication, not coverage — see known_issues.
-    robin_spec = [
+    acs_spec = [
         ("D028", "total_population", "US county/state total population (ACS)"),
         ("D029", "median_age_years", "US county/state median age (ACS)"),
         ("D030", "population_white_alone", "US county/state White population (ACS)"),
@@ -513,8 +513,8 @@ def main(argv=None) -> int:
         ("D036", "unemployed", "US county/state unemployed (ACS)"),
         ("D037", "housing_units_total", "US county/state housing units (ACS)"),
     ]
-    for sid, ind, disp in robin_spec:
-        c = coverage(ROBIN, ccol="county", ycol="year", filt=f"indicator == '{ind}'")
+    for sid, ind, disp in acs_spec:
+        c = coverage(ACS_BASE, ccol="county", ycol="year", filt=f"indicator == '{ind}'")
         add(sid, display_name=disp, source="US Census ACS baseline",
             units="persons" if "population" in ind or "labor" in ind or "unemployed" in ind
                   or "housing" in ind else ("years" if "age" in ind else "usd"),
@@ -529,9 +529,9 @@ def main(argv=None) -> int:
     # visitors — display_name via data_dictionary.csv / PROVENANCE.csv / WEB_MANIFEST.json
     # and the /data page, and xs_attribution because the whole registry is exposed at
     # GET /metadata/series_registry.json (deploy/myrdal/app/downloads.py). These fields
-    # therefore may NOT carry internal Arcanum project codenames. Until 2026-07-29 all
-    # three of these named the consuming project directly ("feed to Michelle",
-    # "... Luxemburg", "... Nightingale"), which published our internal roster. Name the
+    # therefore may NOT carry internal project codenames. Until 2026-07-29 all
+    # three of these named the consuming project directly, which published an
+    # internal roster. Name the
     # SUBJECT the feed serves, never the codename of the project consuming it.
     add("XS001", display_name="US state population by race (cross-project extract)",
         source="derived from D030-D033", units="persons",

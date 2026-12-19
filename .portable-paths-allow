@@ -1,0 +1,264 @@
+# Recorded exemptions (Portable Paths Standard). Each entry is one file and one class.
+# Every remaining match is a public name: the owner's name and personal-site link (allowed by the
+# author-identity policy), the ecosystem brand, this site's own public hostnames, public sibling sites
+# and the shared site kit's own file names. Private sibling references were rewritten, not allowed.
+
+[[allow]]
+path = "CITATION.cff"
+class = "private-name"
+reason = "Owner's name (author-identity policy) and public brand/hostname in citation metadata."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "LICENSE"
+class = "private-name"
+reason = "Owner's name (author-identity policy) and public brand/hostname in citation metadata."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "README.md"
+class = "private-name"
+reason = "Public ecosystem brand, this site's own public hostname and the owner's personal-site link (author-identity policy); private sibling references in this file were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "SITE_SPEC.md"
+class = "private-name"
+reason = "Public ecosystem brand, this site's own public hostname and the owner's personal-site link (author-identity policy); private sibling references in this file were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "anu/README.md"
+class = "private-name"
+reason = "Public ecosystem brand, this site's own public hostname and the owner's personal-site link (author-identity policy); private sibling references in this file were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "anu/series_registry.json"
+class = "private-name"
+reason = "Public ecosystem brand, this site's own public hostname and the owner's personal-site link (author-identity policy); private sibling references in this file were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "app/chrome.py"
+class = "private-name"
+reason = "Public ecosystem brand, this site's own public hostname and the owner's personal-site link (author-identity policy); private sibling references in this file were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "app/main.py"
+class = "private-name"
+reason = "Public ecosystem brand, this site's own public hostname and the owner's personal-site link (author-identity policy); private sibling references in this file were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "docker-compose.yml"
+class = "private-name"
+reason = "Public ecosystem brand, this site's own public hostname and the owner's personal-site link (author-identity policy); private sibling references in this file were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "static/_shared/README.md"
+class = "private-name"
+reason = "Vendored shared site kit: public brand, kit file names, the hub and author hostnames (author-identity policy). Private sibling references were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "static/_shared/VENDORED_FROM.txt"
+class = "private-name"
+reason = "Vendored shared site kit: public brand, kit file names, the hub and author hostnames (author-identity policy). Private sibling references were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "static/_shared/?rcanum-chrome.js"
+class = "private-name"
+reason = "Vendored shared site kit: public brand, kit file names, the hub and author hostnames (author-identity policy). Private sibling references were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "static/_shared/?rcanum.css"
+class = "private-name"
+reason = "Vendored shared site kit: public brand, kit file names, the hub and author hostnames (author-identity policy). Private sibling references were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "static/_shared/ark-chart.js"
+class = "private-name"
+reason = "Vendored shared site kit: public brand, kit file names, the hub and author hostnames (author-identity policy). Private sibling references were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "static/_shared/ark-code.js"
+class = "private-name"
+reason = "Vendored shared site kit: public brand, kit file names, the hub and author hostnames (author-identity policy). Private sibling references were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "static/_shared/ark-downloads.js"
+class = "private-name"
+reason = "Vendored shared site kit: public brand, kit file names, the hub and author hostnames (author-identity policy). Private sibling references were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "static/_shared/ark-gallery.js"
+class = "private-name"
+reason = "Vendored shared site kit: public brand, kit file names, the hub and author hostnames (author-identity policy). Private sibling references were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "static/_shared/ark-plotly.js"
+class = "private-name"
+reason = "Vendored shared site kit: public brand, kit file names, the hub and author hostnames (author-identity policy). Private sibling references were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "static/_shared/ark-table.js"
+class = "private-name"
+reason = "Vendored shared site kit: public brand, kit file names, the hub and author hostnames (author-identity policy). Private sibling references were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "static/_shared/ark-track.js"
+class = "private-name"
+reason = "Vendored shared site kit: public brand, kit file names, the hub and author hostnames (author-identity policy). Private sibling references were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "static/_shared/ark-triad.js"
+class = "private-name"
+reason = "Vendored shared site kit: public brand, kit file names, the hub and author hostnames (author-identity policy). Private sibling references were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "static/_shared/ark_plotly_template.py"
+class = "private-name"
+reason = "Vendored shared site kit: public brand, kit file names, the hub and author hostnames (author-identity policy). Private sibling references were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "static/_shared/ecosystem.json"
+class = "private-name"
+reason = "Shared site-kit directory: public brand, public sibling sites (names, hostnames, citations, nav labels), owner name and personal-site link (author-identity policy). The internal alias lists were removed."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "static/_shared/favicon.svg"
+class = "private-name"
+reason = "Vendored shared site kit: public brand, kit file names, the hub and author hostnames (author-identity policy). Private sibling references were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "static/_shared/theme.css"
+class = "private-name"
+reason = "Vendored shared site kit: public brand, kit file names, the hub and author hostnames (author-identity policy). Private sibling references were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "templates/_shared/action-footer.html"
+class = "private-name"
+reason = "Vendored shared site kit: public brand, kit file names, the hub and author hostnames (author-identity policy). Private sibling references were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "templates/_shared/adapters/jinja_triad.html.j2"
+class = "private-name"
+reason = "Vendored shared site kit: public brand, kit file names, the hub and author hostnames (author-identity policy). Private sibling references were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "templates/_shared/header.html"
+class = "private-name"
+reason = "Vendored shared site kit: public brand, kit file names, the hub and author hostnames (author-identity policy). Private sibling references were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "templates/about.html"
+class = "private-name"
+reason = "Public ecosystem brand, this site's own public hostname and the owner's personal-site link (author-identity policy); private sibling references in this file were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "templates/base.html"
+class = "private-name"
+reason = "Public ecosystem brand, this site's own public hostname and the owner's personal-site link (author-identity policy); private sibling references in this file were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "templates/code.html"
+class = "private-name"
+reason = "Public ecosystem brand, this site's own public hostname and the owner's personal-site link (author-identity policy); private sibling references in this file were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "templates/landing.html"
+class = "private-name"
+reason = "Public ecosystem brand, this site's own public hostname and the owner's personal-site link (author-identity policy); private sibling references in this file were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "tests/test_structure.py"
+class = "private-name"
+reason = "Public ecosystem brand, this site's own public hostname and the owner's personal-site link (author-identity policy); private sibling references in this file were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "tools/build_bundles.py"
+class = "private-name"
+reason = "Public ecosystem brand, this site's own public hostname and the owner's personal-site link (author-identity policy); private sibling references in this file were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "tools/build_web_package.py"
+class = "private-name"
+reason = "Public ecosystem brand, this site's own public hostname and the owner's personal-site link (author-identity policy); private sibling references in this file were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "tools/smoke_counts.py"
+class = "private-name"
+reason = "Public ecosystem brand, this site's own public hostname and the owner's personal-site link (author-identity policy); private sibling references in this file were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "vendor/carson-telemetry/*"
+class = "private-name"
+pattern = '(?:[m]ethodex|[M]ethodex|[g]erhard|Anders[o]n)'
+reason = "Vendored telemetry package: public sibling-site names used as example service names, and the owner's name as package author (author-identity policy)."
+owner = "repository-maintainer"
+review_by = 2027-06-30

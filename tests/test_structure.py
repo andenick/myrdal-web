@@ -22,7 +22,7 @@ def _read(p: Path) -> str:
 
 
 # --------------------------------------------------------------------------
-# ERW-2 (erwin, 2026-07-28): app/main.py honoured the env var, app/data_api.py
+# Past defect (2026-07-28): app/main.py honoured the env var, app/data_api.py
 # hardcoded a workstation path. Every route returned HTTP 200 and the site
 # served NOTHING. The fix there was "keep the two lines identical"; the fix here
 # is that there is only ever one line.
@@ -65,7 +65,7 @@ def test_default_package_path_is_the_container_mount():
 
 
 # --------------------------------------------------------------------------
-# erwin deploy health gate, 2026-07-28: gunicorn's default sync WSGI worker
+# Deploy health gate, 2026-07-28: gunicorn's default sync WSGI worker
 # against an ASGI app returns HTTP 500 on EVERY route, including /healthz.
 # --------------------------------------------------------------------------
 def test_dockerfile_uses_the_uvicorn_worker():
@@ -84,7 +84,7 @@ def test_dockerfile_exposed_port_matches_compose_and_cmd():
 
 
 # --------------------------------------------------------------------------
-# starcruiser (until 2026-07-29): a guarded telemetry import let the site ship
+# Past defect (until 2026-07-29): a guarded telemetry import let the site ship
 # with telemetry silently disabled from launch.
 # --------------------------------------------------------------------------
 def test_telemetry_import_is_hard_not_guarded():
@@ -189,7 +189,7 @@ def test_downloads_offer_all_three_formats():
 
 
 # --------------------------------------------------------------------------
-# The chrome context processor must find the ecosystem manifest. Erwin's copy
+# The chrome context processor must find the ecosystem manifest. A sibling site's copy
 # looked under app/static/ (which does not exist) and silently rendered an EMPTY
 # ecosystem: no switcher entries and no cdf block for the triad.
 # --------------------------------------------------------------------------
@@ -235,7 +235,7 @@ def test_landing_renders_the_triad_server_side():
 
 
 # --------------------------------------------------------------------------
-# SITE_SPEC: no spec means no defence against editorial drift (the Gerhard case).
+# SITE_SPEC: no spec means no defence against editorial drift.
 # --------------------------------------------------------------------------
 def test_site_spec_exists_and_is_marked_draft():
     spec = _read(SITE / "SITE_SPEC.md")

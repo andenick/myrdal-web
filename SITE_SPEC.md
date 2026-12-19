@@ -13,8 +13,8 @@ precisely rather than drifted through silently.
 **Package:** `Myrdal_Web_v1.0.0` (Anu web package)
 **Created:** 2026-07-29 · **Author:** the build agent · **Version:** 0.1-draft
 
-> **Why this file exists.** Gerhard is a public-finance site whose underlying project is a tax and
-> inequality dataset, and top-income-share material leaked onto it as "catalog-only". Nothing stopped
+> **Why this file exists.** A sibling public-finance site once drifted: top-income-share material
+> leaked onto it as "catalog-only". Nothing stopped
 > it, because nothing had been written down. A SITE_SPEC is the only defence against that, and it has
 > to exist *before* the copy is written, which is why this draft precedes ratification rather than
 > following it.
@@ -46,10 +46,10 @@ in_scope:
   - Cross-project feed series (XS001–XS003), labelled as feeds to sibling projects
 out_of_scope:
   - Income and wealth distribution, inequality shares, DINA-style top-income series
-    (this is the Gerhard drift; the fact that the WID is a SOURCE here does not make
+    (this is the drift to avoid; the fact that the WID is a SOURCE here does not make
     inequality a subject here — only WID's population variables are used)
   # NOTE: this file ships to visitors inside myrdal_code.zip, so it must not name
-  # internal Arcanum project codenames. Describe the SUBJECT that is out of scope,
+  # internal project codenames. Describe the SUBJECT that is out of scope,
   # never the codename of the sibling project that owns it.
   - Health outcomes and health systems beyond mortality/life-expectancy as transition measures
     (health systems are a separate project's subject)

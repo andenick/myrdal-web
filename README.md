@@ -5,6 +5,18 @@ package mounts read-only (never ETL on the host). Health endpoint is **count-bea
 200 proves nothing; `/healthz` reports mount state + series counts and 503s when the package is
 missing.
 
+## Setup
+
+Run everything from the folder you cloned.
+
+1. Install the dependencies: `pip install -r app/requirements.txt`
+2. Copy `.env.example` to `.env` and set `MYRDAL_DATA_DIR` to the folder holding the data package
+   (`Myrdal_Web_v1.0.0`, from the site's downloads page).
+3. Check the setup: `python scripts/check_setup.py` prints `OK` or `MISSING <name>: <how to fix>`
+   for each variable and exits 1 if a required one is missing.
+
+Paths are resolved by `paths.py`; the other variables in `.env.example` are optional.
+
 ## Run locally
 
 ```

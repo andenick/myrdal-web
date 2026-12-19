@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]  # anu/ package root
 # --- Paths (pathlib — never backslash-concatenate) ---
 # Public download (bulk WDI CSV zip, ~85MB): https://databankfiles.worldbank.org/data/download/catalog/WDICSV.zip
 # Unzip and point this at WDICSV.csv (or set MYRDAL_WDI_CSV).
-ROBIN_WDI = Path(os.environ.get("MYRDAL_WDI_CSV",
+WDI_CSV = Path(os.environ.get("MYRDAL_WDI_CSV",
                         str(ROOT / "data/raw/_downloads/WDICSV.csv")))
 OUT_DIR = ROOT / "data/raw/WDI"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -47,12 +47,12 @@ MORTALITY_KEEP = {  # selective health indicators that are demographic-transitio
 
 
 def main() -> int:
-    if not ROBIN_WDI.exists():
-        print(f"ERROR: source not found: {ROBIN_WDI}", file=sys.stderr)
+    if not WDI_CSV.exists():
+        print(f"ERROR: source not found: {WDI_CSV}", file=sys.stderr)
         return 1
 
     # Determine year columns from header
-    with ROBIN_WDI.open(encoding="utf-8-sig", newline="") as f:
+    with WDI_CSV.open(encoding="utf-8-sig", newline="") as f:
         reader = csv.reader(f)
         header = next(reader)
         # Wide format: [Country Name, Country Code, Indicator Name, Indicator Code, 1960..2024]
@@ -63,7 +63,7 @@ def main() -> int:
     indicators_seen: dict[str, str] = {}  # code -> name
     countries_seen: set[str] = set()
 
-    with ROBIN_WDI.open(encoding="utf-8-sig", newline="") as fin, \
+    with WDI_CSV.open(encoding="utf-8-sig", newline="") as fin, \
          OUT_LONG.open("w", encoding="utf-8", newline="") as fout:
         reader = csv.DictReader(fin)
         writer = csv.writer(fout)

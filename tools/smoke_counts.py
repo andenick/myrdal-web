@@ -4,14 +4,14 @@
 
 WHY IT ASSERTS COUNTS AND NOT STATUS CODES
 ------------------------------------------
-Erwin was deployed healthy and returned **HTTP 200 on every route while serving
-an empty catalogue** (defect ERW-2): two modules disagreed about the data path,
+A sibling site was deployed healthy and returned **HTTP 200 on every route while serving
+an empty catalogue**: two modules disagreed about the data path,
 and nothing that only checked a status code could see it. A smoke test for a data
 site must therefore assert *how much data came back*, not that something came
 back.
 
 EVERY EXPECTED NUMBER IS READ FROM THE PACKAGE'S OWN ``WEB_MANIFEST.json``.
-None is typed into this file. Erwin's README contradicted itself — 330 in one
+None is typed into this file. A sibling site's README contradicted itself — 330 in one
 paragraph, 326 in another — precisely because the numbers were typed once and
 then the data moved. A smoke whose expectations are literals fails the same way.
 
@@ -185,7 +185,7 @@ def main(argv=None) -> int:
             # hostname, so the request traverses Cloudflare, and a default client UA
             # (`python-httpx/x.y`) gets a **403 Browser Integrity Check from the edge
             # before myrdal is ever reached** — a FALSE failure on a healthy site
-            # (erwin lost 8/8 checks to exactly this on 2026-08-03).
+            # (a sibling site lost 8/8 checks to exactly this on 2026-08-03).
             # REDEPLOY_QUEUE_20260731.md §4 rule A7. Never soften the gate to accept 403.
             hdrs = {
                 "X-Myrdal-Synthetic": "1",

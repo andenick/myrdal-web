@@ -14,9 +14,7 @@
 # from the box.
 #
 # PORT 8100 was chosen because nothing else in `deploy/*/docker-compose.yml` uses
-# it (8000 erwin/pubfin/nycvisualizer-api/methodex-mcp · 8080 volcker/lewis/
-# leontief/methodex/starcruiser/stvg/freenic · 8090 leonid/ussr · 8501 hmda ·
-# 80 heterodata/shaikh/westchester · 8092 telemetry-dash · 19999 netdata). No
+# it (other sites on the same host use their own ports). No
 # host ports are published, so the port only has to be unambiguous in the ingress
 # map — and it is.
 #
@@ -26,7 +24,7 @@
 # that is the three-copy hazard. There is deliberately NO hardcoded default: a
 # workspace absolute path in a shipped file is a P10/P11 FAIL-severity leak, and
 # `:?` makes an unset value fail the `up` LOUDLY instead of silently mounting
-# nothing (which is how erwin defect ERW-2 served an empty catalog on HTTP 200).
+# nothing (which is how an earlier defect served an empty catalog on HTTP 200).
 #
 # TELEMETRY: Telemetry Standard §4 (Layer-3). See app/telemetry.py.
 # Resource limits per the estate resource policy.
@@ -47,7 +45,7 @@ services:
       # source is what tests/test_data_root_single_source.py enforces.
       - MYRDAL_WEB_PKG=/data/Myrdal_Web_v1.0.0
       # Telemetry Standard §4 — shared first-party usage DB (Layer-3).
-      # Same two vars as erwin/leonid/starcruiser/volcker/ussr — do not rename.
+      # Same two vars as the other sites — do not rename.
       - CARSON_TELEMETRY_DB=/var/lib/carson/telemetry.db
       - CARSON_TELEMETRY_SALT_DIR=/var/lib/carson
     volumes:
@@ -67,7 +65,7 @@ services:
     healthcheck:
       # /healthz reports the MOUNT STATE and the series count, and 503s when the
       # package is missing — a 200 that only proves the process is up is what let
-      # erwin look healthy while serving nothing.
+      # a site look healthy while serving nothing.
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8100/healthz')"]
       interval: 30s
       timeout: 5s
@@ -81,5 +79,5 @@ volumes:
   # Owned by THIS stack (not external). Must exist before the telemetry-dash
   # stack starts, because that stack declares `myrdal_myrdal_telemetry` as
   # external — deploy myrdal first, then telemetry-dash. Same ordering constraint
-  # as erwin/volcker/ussr/freenic/lewis/leonid.
+  # as the other sites.
   myrdal_telemetry:

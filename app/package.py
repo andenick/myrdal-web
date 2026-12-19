@@ -1,9 +1,9 @@
 """app/package.py — the ONE place the Myrdal data root is resolved.
 
-WHY THIS MODULE EXISTS (defect ERW-2, erwin, 2026-07-28)
+WHY THIS MODULE EXISTS (a defect found 2026-07-28)
 --------------------------------------------------------
-Erwin resolved its data root in TWO modules. ``main.py`` honoured the
-``ERWIN_WEB_PKG`` environment variable; ``data_api.py`` hard-coded a workstation
+A sibling site resolved its data root in TWO modules. One module honoured an
+environment variable; ``data_api.py`` hard-coded a workstation
 absolute path. In the container that path does not exist, so every page still
 returned **HTTP 200 while the site served nothing** — an empty catalogue and a
 404 on every series. Nothing in the health check could see it, because the health
@@ -72,7 +72,7 @@ def _load_manifest_cached(mtime: float) -> dict:
     data = json.loads(MANIFEST.read_text(encoding="utf-8"))
     data["available"] = True
     # `by_id` lets a TEMPLATE cite a per-series fact (e.g. how far D001 really
-    # runs) without a literal being typed into the HTML. erwin's README
+    # runs) without a literal being typed into the HTML. a sibling site's README
     # contradicted itself, 330 vs 326, because a number was typed once and the
     # data moved underneath it.
     data["by_id"] = {s["series_id"]: s for s in data.get("series", [])}
@@ -82,7 +82,7 @@ def _load_manifest_cached(mtime: float) -> dict:
 def meta() -> dict:
     """The site's real numbers, read from the package's own WEB_MANIFEST.json.
 
-    Never a literal typed into a template: erwin's README contradicted itself
+    Never a literal typed into a template: a sibling site's README contradicted itself
     (330 vs 326) precisely because a number was typed rather than sourced.
     """
     try:

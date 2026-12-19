@@ -5,8 +5,8 @@ WHY THIS FILE EXISTS
 A site with no ``carson_telemetry`` middleware writes no ``telemetry.db``, is
 absent from the dashboard's ``/api/kpis``, and makes the one question the
 instrumentation exists to answer — *is anyone actually using this?* —
-**structurally unanswerable**. That is the nycvisualizer finding, and
-it is what let **starcruiser** ship telemetry-disabled from its launch until
+**structurally unanswerable**. That is a past finding, and
+it is what let a sibling site ship telemetry-disabled from its launch until
 2026-07-29: its import was wrapped in ``try/except``, so a missing package
 degraded silently into "no telemetry" instead of failing the build.
 
@@ -37,7 +37,7 @@ populations un-mixable.
 
 WHAT IS DELIBERATELY *NOT* CLASSIFIED AS SYNTHETIC — ``curl`` AND ``wget``
 --------------------------------------------------------------------------
-Erwin carried ``curl/`` and ``wget/`` user-agent markers until 2026-07-29, when
+A sibling site carried ``curl/`` and ``wget/`` user-agent markers until 2026-07-29, when
 they were removed: this estate ships ``/llms.txt``, stable bundle URLs and a
 Code-&-Data-First contract precisely to INVITE programmatic consumers, and curl
 and wget are the two commonest ways anyone takes that invitation. Classifying

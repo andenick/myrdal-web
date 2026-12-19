@@ -36,7 +36,7 @@ SOURCE (vintage = WPP 2024, 28th revision):
          env var:   set WPP_API_TOKEN=<your_jwt>
          or file:   Inputs/UN_WPP/raw/_TOKEN.txt   (one line, the raw JWT)
 
-OUTPUTS (long format; columns per Arcanum Myrdal spec):
+OUTPUTS (long format; columns per the Myrdal site spec):
   Inputs/UN_WPP/wpp_demographic_indicators_long.csv
       country_name, country_code, iso3, year, variant, sex,
       indicator_id, indicator_name, value

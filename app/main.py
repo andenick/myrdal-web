@@ -7,7 +7,7 @@ returns HTTP 500 on EVERY route, including /healthz).
 Every number rendered by these routes comes from the mounted Anu web package's
 own ``WEB_MANIFEST.json`` via ``app/package.py`` — never from a literal in a
 template. The data root is resolved in exactly one module; see
-``app/package.py``'s header for why (erwin defect ERW-2: HTTP 200 on every route
+``app/package.py``'s header for why (a past defect: HTTP 200 on every route
 while the site served nothing).
 """
 from __future__ import annotations
@@ -87,7 +87,7 @@ async def about(request: Request):
 async def healthz():
     """Liveness AND data-mount readiness.
 
-    A 200 that only proves the process is up is what let erwin look healthy while
+    A 200 that only proves the process is up is what let a site look healthy while
     serving an empty catalogue. This reports the mount state and the series count
     in the body, so a smoke test can assert a COUNT rather than a status code.
     """

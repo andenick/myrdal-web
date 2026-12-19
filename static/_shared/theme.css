@@ -7,8 +7,8 @@
 /* ---------------------------------------------------------------------------
    Three layout utilities the kit does not yet ship. Every value derives from an
    --ark-* token (D10: no hardcoded light-mode colours; both themes follow the
-   toggle automatically because the tokens do). Flagged to Carson as a kit gap:
-   erwin's templates use .ark-fineprint / .ark-explore-controls too and render
+   toggle automatically because the tokens do). Flagged as a kit gap:
+   sibling sites' templates use .ark-fineprint / .ark-explore-controls too and render
    them UNSTYLED, because neither class exists in arcanum.css. When the kit gains
    them, delete this block rather than diverge from it.
    --------------------------------------------------------------------------- */

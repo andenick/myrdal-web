@@ -66,11 +66,11 @@ def check_idb_wdi() -> dict:
             "metric": f"median ratio {med:.3f}, {within:.1f}% within 5%", "n": len(mm)}
 
 
-def check_robin_acs() -> dict:
-    robin = pd.read_csv(ROOT / "data/raw/Census_Baseline/census_acs_baseline_long.csv", low_memory=False)
+def check_acs_baseline() -> dict:
+    acs_base = pd.read_csv(ROOT / "data/raw/Census_Baseline/census_acs_baseline_long.csv", low_memory=False)
     fresh = pd.read_csv(ROOT / "data/raw/Census_ACS/acs5_county_long.csv", dtype={"county_fips": str})
     # construct 5-digit FIPS from the baseline state+county columns
-    r = robin[robin["indicator"] == "total_population"].copy()
+    r = acs_base[acs_base["indicator"] == "total_population"].copy()
     r = r[r["county"].notna()]
     r["cfips"] = r["state"].astype(int).astype(str).str.zfill(2) + r["county"].astype(int).astype(str).str.zfill(3)
     r = r[["cfips", "year", "value"]].rename(columns={"value": "rval"})
@@ -104,7 +104,7 @@ def check_soi_acs_mobility() -> dict:
 
 
 def main() -> int:
-    checks = [check_maddison_wdi(), check_idb_wdi(), check_robin_acs(), check_soi_acs_mobility()]
+    checks = [check_maddison_wdi(), check_idb_wdi(), check_acs_baseline(), check_soi_acs_mobility()]
     df = pd.DataFrame(checks)
     df.to_csv(OUT / "cross_source_reconciliation_report.csv", index=False)
     print("[V02] Cross-source reconciliation:")

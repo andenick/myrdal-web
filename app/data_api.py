@@ -11,7 +11,7 @@ series with no data returns an explicit, labelled "no data" payload — never an
 empty chart that looks like a flat line.
 
 The data root is resolved in ``app/package.py`` and NOWHERE ELSE (see that
-module's header: erwin defect ERW-2 shipped a site that returned 200 on every
+module's header: a past defect shipped a site that returned 200 on every
 route while serving nothing, because two modules disagreed about the path).
 """
 from __future__ import annotations

@@ -1,0 +1,13 @@
+# Caller form of the shared private-path check (Portable Paths Standard, section 6).
+# It runs by hand only (workflow_dispatch). Switch the trigger to push and pull_request once the
+# shared checker repository is published; a push trigger would fail until then.
+name: path-check
+on: workflow_dispatch
+jobs:
+  path-check:
+    uses: <owner>/<checker-repo>/.github/workflows/path-check.yml@<full-commit-sha>   # pin the full commit SHA
+    with:
+      visibility: public
+      history: true
+      checker_repository: <owner>/<checker-repo>
+      checker_ref: <full-commit-sha>

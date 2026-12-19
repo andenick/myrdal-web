@@ -5,7 +5,7 @@ hub_url, author_url, nav, ecosystem, cdf, dpr_url) into every Jinja2
 TemplateResponse, so the vendored header / action-footer partials and the
 server-rendered Research Triad render with no per-route wiring.
 
-NOTE — erwin's copy of this file resolved the ecosystem manifest as
+NOTE — a sibling site's copy of this file resolved the ecosystem manifest as
 ``Path(__file__).parent / "static" / "_shared" / "ecosystem.json"``, i.e. under
 ``app/static/``, which does not exist (the static tree is a sibling of ``app/``).
 Its loader therefore always fell into the except branch and every page rendered

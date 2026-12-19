@@ -120,7 +120,7 @@ def emit_wid() -> int:
 
 
 # --- D028-D037: ACS baseline (staged extract of ACS detailed tables) --------
-ROBIN_MAP = {"D028": "total_population", "D029": "median_age_years",
+ACS_BASELINE_MAP = {"D028": "total_population", "D029": "median_age_years",
              "D030": "population_white_alone", "D031": "population_black_alone",
              "D032": "population_asian_alone", "D033": "population_hispanic_latino",
              "D034": "median_household_income_usd", "D035": "labor_force",
@@ -129,11 +129,11 @@ ROBIN_MAP = {"D028": "total_population", "D029": "median_age_years",
 
 def emit_acs_baseline() -> int:
     df = pd.read_csv(RAW / "Census_Baseline/census_acs_baseline_long.csv", low_memory=False)
-    for sid, ind in ROBIN_MAP.items():
+    for sid, ind in ACS_BASELINE_MAP.items():
         sub = df[df["indicator"] == ind]
         emit(sid, sub[["name", "geography_type", "state", "county", "year", "value"]].rename(
             columns={"name": "entity"}))
-    return len(ROBIN_MAP)
+    return len(ACS_BASELINE_MAP)
 
 
 # --- D038/D040: IRS SOI net migration (P04 outputs) --------------------------
